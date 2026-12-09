@@ -1,4 +1,4 @@
-const API_BASE = window.API_BASE || 'http://localhost:3000';
+const API_BASE = window.API_BASE || 'https://psi-backend-roan.vercel.app';
 const $ = id => document.getElementById(id);
 const request = async (path, options = {}) => { const response = await fetch(API_BASE + path, { headers: { 'content-type': 'application/json', ...(options.headers || {}) }, ...options }); const data = await response.json().catch(() => ({})); if (!response.ok) throw new Error(data.error || 'Something went wrong'); return data; };
 const show = (id, text, ok = false) => { const el=$(id); el.hidden=false; el.textContent=text; el.className='message' + (ok ? ' ok' : ''); };
@@ -7,8 +7,16 @@ $('verify-form').addEventListener('submit', async event => { event.preventDefaul
 $('register-form').addEventListener('submit', async event => { event.preventDefault(); try { const data=await request('/api/candidates/register',{method:'POST',body:JSON.stringify({seatNumber:$('register-seat').value.trim(),category:$('category').value,gender:$('gender').value})}); show('register-message',`Registered. Category rank: ${data.ranks.categoryRank ?? '—'} · Category + gender rank: ${data.ranks.categoryGenderRank ?? '—'}`,true); loadLeaderboard(); } catch(error) { show('register-message',error.message); } });
 $('leaderboard-form').addEventListener('submit', event => { event.preventDefault(); loadLeaderboard(); });
 let leaderboardPage = 1;
+let leaderboardLoading = false;
 $('load-more').addEventListener('click', () => loadLeaderboard(false));
 async function loadLeaderboard(reset = true) {
+  if (leaderboardLoading) return;
+  leaderboardLoading = true;
+  const loadMore = $('load-more');
+  const refresh = document.querySelector('#leaderboard-form button');
+  loadMore.disabled = true;
+  if (!loadMore.hidden) loadMore.textContent = 'Loading...';
+  if (refresh) { refresh.disabled = true; refresh.textContent = 'Loading...'; }
   if (reset) { leaderboardPage = 1; $('leaderboard-body').innerHTML = ''; }
   const params = new URLSearchParams({ page: String(leaderboardPage), limit: '20' });
   if ($('filter-category').value) params.set('category', $('filter-category').value);
@@ -18,7 +26,9 @@ async function loadLeaderboard(reset = true) {
     const data = await request('/api/leaderboard?' + params);
     $('leaderboard-body').insertAdjacentHTML('beforeend', data.rows.length ? data.rows.map(row => `<tr><td>${row.rank}</td><td>${row.seatNumber}</td><td><strong>${row.totalMarks ?? row.total}</strong></td><td>${row.category || '—'}</td><td>${row.gender || '—'}</td></tr>`).join('') : (reset ? '<tr><td colspan="5" class="empty">No registered candidates found.</td></tr>' : ''));
     leaderboardPage += 1;
-    $('load-more').hidden = leaderboardPage > Math.ceil(data.total / data.limit);
+    loadMore.hidden = leaderboardPage > Math.ceil(data.total / data.limit);
+    loadMore.textContent = 'Load more';
   } catch (error) { $('leaderboard-body').innerHTML = `<tr><td colspan="5" class="empty">${error.message}</td></tr>`; }
+  finally { leaderboardLoading = false; loadMore.disabled = false; if (refresh) { refresh.disabled = false; refresh.textContent = 'Refresh'; } }
 }
-
+loadLeaderboard();
