@@ -17,5 +17,9 @@ npx serve . -l 5173
 ```
 
 Open `http://localhost:5173`. The frontend calls `http://localhost:3000` by default and uses the existing verify, register, rank, and leaderboard APIs.
+
+## Vercel Web Analytics
+
+This static frontend includes Vercel Web Analytics through the HTML integration. Enable Web Analytics in the Vercel project settings, deploy the site, and then visit the deployment to begin collecting page views.
 # psi-frontend
 # psi-frontend
