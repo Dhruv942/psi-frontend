@@ -5,12 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PSI Marks Verification</title>
     <link rel="stylesheet" href="./styles.css" />
-    <script>
-      window.va = window.va || function () {
-        (window.vaq = window.vaq || []).push(arguments);
-      };
-    </script>
-    <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
     <main class="shell">
@@ -35,9 +29,10 @@
 
       <section class="card register-card"><div class="section-title"><span class="step">02</span><div><h2>Join category ranking</h2><p>Category and gender are self-declared and used only for estimated rankings.</p></div></div><form id="register-form" class="register-form"><label>Seat number<input id="register-seat" required placeholder="Verify first" /></label><label>Category<select id="category"><option value="GEN">GEN</option><option value="EWS">EWS</option><option value="SEBC">SEBC</option><option value="SC">SC</option><option value="ST">ST</option></select></label><label>Gender<select id="gender"><option>Male</option><option>Female</option></select></label><button>Register ranking <span>→</span></button></form><div id="register-message" class="message" hidden></div></section>
 
-      <section class="card leaderboard-card"><div class="section-title"><span class="step">03</span><div><h2>Leaderboard</h2><p>Official marks, ranked by total. Seat numbers are masked publicly.</p></div></div><form id="leaderboard-form" class="filters"><select id="filter-category"><option value="">All categories</option><option>GEN</option><option>EWS</option><option>SEBC</option><option>SC</option><option>ST</option></select><select id="filter-gender"><option value="">All genders</option><option>Male</option><option>Female</option></select><label class="check"><input id="qualified" type="checkbox" /> Qualified only</label><button>Refresh</button></form><div class="table-wrap"><table><thead><tr><th>Rank</th><th>Seat</th><th>Total</th><th>Category</th><th>Gender</th></tr></thead><tbody id="leaderboard-body"><tr><td colspan="5" class="empty">Load the leaderboard to see registered candidates.</td></tr></tbody></table></div></section>
+      <section class="card leaderboard-card"><div class="section-title"><span class="step">03</span><div><h2>Leaderboard</h2><p>Official marks, ranked by total. Seat numbers are masked publicly.</p></div></div><form id="leaderboard-form" class="filters"><select id="filter-category"><option value="">All categories</option><option>GEN</option><option>EWS</option><option>SEBC</option><option>SC</option><option>ST</option></select><select id="filter-gender"><option value="">All genders</option><option>Male</option><option>Female</option></select><label class="check"><input id="qualified" type="checkbox" /> Qualified only</label><button>Refresh</button></form><div class="table-wrap"><table><thead><tr><th>Rank</th><th>Seat</th><th>Total</th><th>Category</th><th>Gender</th></tr></thead><tbody id="leaderboard-body"><tr><td colspan="5" class="empty">Load the leaderboard to see registered candidates.</td></tr></tbody></table></div><button id="load-more" class="load-more" hidden>Load more</button></section>
       <footer>Official marks are sourced from the imported PDF. Category, gender and calculated category ranks are not official verification.</footer>
     </main>
     <script src="./app.js"></script>
   </body>
 </html>
+
