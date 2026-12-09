@@ -18,3 +18,4 @@ npx serve . -l 5173
 
 Open `http://localhost:5173`. The frontend calls `http://localhost:3000` by default and uses the existing verify, register, rank, and leaderboard APIs.
 # psi-frontend
+# psi-frontend
